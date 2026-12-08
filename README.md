@@ -3,7 +3,8 @@
 ![Page d’accueil du rapport de stage interactif](Screenshot.png)
 
 Ce dépôt contient **la correction du thème statique WP_Stage_2026** : le rapport de stage interactif
-d’Elisa Bouchouieff (BUT MMI, Université de Limoges), intégré en HTML avec Bootstrap 5.3 personnalisé en Sass.
+d’Elisa Bouchouieff ([DEUST Webmaster et Métiers de l’Internet](https://www.sciences.unilim.fr/tic/deust-webmaster-et-metiers-de-linternet/), 2ᵉ année,
+Faculté des Sciences & Techniques, Université de Limoges), intégré en HTML avec Bootstrap 5.3 personnalisé en Sass.
 
 Cette intégration statique **prépare le portage vers un thème WordPress custom** (Bootstrap + ACF) :
 chaque page HTML correspond déjà à un futur template PHP, et le header, le footer et la modale de contact
@@ -12,6 +13,11 @@ sont identiques sur toutes les pages pour être découpés tels quels en `header
 ---
 
 ## Consignes
+
+### Contexte
+
+Le DEUST Webmaster et Métiers de l’Internet (Bac+2, formation à distance) comprend un stage obligatoire
+de **8 semaines en fin de deuxième année**, présenté lors de l’oral de fin de formation.
 
 ### Objectif
 

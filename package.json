@@ -2,7 +2,7 @@
   "name": "rapport-stage-elisa-bouchouieff",
   "version": "1.0.0",
   "private": true,
-  "description": "Rapport de stage interactif d'Elisa Bouchouieff (Université de Limoges) : intégration statique Bootstrap 5.3 personnalisé en Sass, avant portage WordPress.",
+  "description": "Rapport de stage interactif d'Elisa Bouchouieff (DEUST Webmaster et Métiers de l'Internet, Université de Limoges) : intégration statique Bootstrap 5.3 personnalisé en Sass, avant portage WordPress.",
   "scripts": {
     "vendor": "node scripts/copy-vendor.mjs",
     "css": "sass assets/scss/main.scss assets/css/main.css --style=compressed --source-map --load-path=node_modules --quiet-deps --silence-deprecation=import",
