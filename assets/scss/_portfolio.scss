@@ -1,0 +1,34 @@
+// _portfolio.scss — overlay des cartes portfolio, révélé au survol et au focus clavier.
+
+// Au repos, l'overlay est décalé d'une hauteur de carte vers le haut : sans
+// overflow: hidden il reste posé (invisible) sur ce qui précède la carte
+// (filtres, carte du dessus), y capte la souris et les clics.
+.portfolio-item {
+  overflow: hidden;
+}
+
+.portfolio-item .card-img-overlay {
+  opacity: 0;
+  transition: opacity .34s ease-out, transform .42s cubic-bezier(.748, .489, .836, .422);
+  transform: translateY(-100%);
+}
+
+.portfolio-item:hover .card-img-overlay,
+.portfolio-item:focus-within .card-img-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+// Écrans tactiles (pas de hover) : l'overlay reste visible.
+@media (hover: none) {
+  .portfolio-item .card-img-overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-item .card-img-overlay {
+    transition: none;
+  }
+}

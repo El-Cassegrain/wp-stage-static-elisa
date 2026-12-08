@@ -1,0 +1,19 @@
+// _overrides.scss — ajustements de Bootstrap qui ne passent pas par une variable.
+
+// Texte violet : nuance plus sombre que l'aplat pour respecter le contraste AA
+// (cf. $elisa-violet-texte dans _variables.scss).
+.text-primary {
+  --bs-text-opacity: 1;
+  color: rgba(#{to-rgb($elisa-violet-texte)}, var(--bs-text-opacity)) !important;
+}
+
+.link-primary {
+  color: $elisa-violet-texte !important;
+  text-decoration-color: rgba($elisa-violet-texte, var(--bs-link-underline-opacity, 1)) !important;
+
+  &:hover,
+  &:focus {
+    color: $link-hover-color !important;
+    text-decoration-color: rgba($link-hover-color, var(--bs-link-underline-opacity, 1)) !important;
+  }
+}

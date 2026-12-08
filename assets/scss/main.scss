@@ -1,0 +1,15 @@
+// main.scss — point d'entrée Sass du site, compilé vers assets/css/main.css
+// par `npm run css` (ou `npm run css:watch` pendant le développement).
+// Ordre : fonctions Bootstrap → charte (surcharges) → Bootstrap complet → styles du site.
+
+@import "bootstrap/scss/functions";
+@import "variables";
+
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons";
+
+@import "overrides";
+@import "header";
+@import "footer";
+@import "hero";
+@import "portfolio";

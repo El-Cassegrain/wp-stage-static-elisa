@@ -1,0 +1,89 @@
+// _header.scss — styles du header.
+
+// Logo #main-logo : au survol (ou au focus clavier du lien), le stylo violet
+// (#pen-body + #pen-rubber) griffonne en pivotant autour de sa pointe, puis
+// revient au repos. Pivot dans le repère du viewBox (0 0 132 48).
+
+#main-logo {
+
+  #pen-body,
+  #pen-rubber {
+    transform-box: view-box;
+    transform-origin: bottom left; // pointe du stylo
+    position: relative;
+  }
+}
+
+.navbar-brand:hover #main-logo,
+.navbar-brand:focus-visible #main-logo {
+
+  #pen-body,
+  #pen-rubber {
+    animation: logo-pen-scribble 0.62s ease-in-out infinite alternate-reverse;
+  }
+}
+
+#header-contact-btn {
+  position: relative;
+  z-index: 1;
+  padding-left: 2.5rem;
+
+  i.bi-send-fill {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+
+  &:hover i.bi-send-fill,
+  &:focus-visible i.bi-send-fill {
+    animation: paper-plane-decollage 0.32s 0.012s ease-in-out forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #main-logo #pen-body,
+  #main-logo #pen-rubber {
+    animation: none !important;
+  }
+}
+
+
+@keyframes paper-plane-decollage {
+  0% {
+    transform: translate(0, -50%);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(22px, -35px);
+    opacity: 0;
+  }
+  75% {
+    transform: translate(-35px, 35px);
+    opacity: 0;
+  }
+  84% {
+    transform: translate(2px, -62%);
+    opacity: 0;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, -50%);
+    opacity: 1;
+  }
+}
+
+
+@keyframes logo-pen-scribble {
+  from {
+    transform: rotate(0deg) translate(0, 0);
+  }
+
+  to {
+    transform: rotate(0deg) translate(2px, -2px);
+  }
+}

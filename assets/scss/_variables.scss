@@ -1,0 +1,37 @@
+// _variables.scss — charte graphique du rapport de stage d'Elisa Bouchouieff.
+// Surcharge les variables !default de Bootstrap 5.3 : à importer AVANT Bootstrap.
+// Couleurs relevées sur la maquette Figma (illustration « hero_elisa_purple »)
+// et sur le logo « STAGE ELISA B. 2026 ».
+
+// ---------- Palette de la charte ----------
+$elisa-violet:     #995FBA; // couleur signature (illustration, logo, boutons)
+$elisa-anthracite: #403E41; // texte, contours de l'illustration, footer
+$elisa-blanc:      #FAFAFA; // fonds clairs de l'illustration
+
+// ---------- Couleurs de thème Bootstrap ----------
+$primary: $elisa-violet;
+$dark:    $elisa-anthracite;
+$light:   $elisa-blanc;
+
+$body-color:     $elisa-anthracite;
+$headings-color: $elisa-anthracite;
+
+// Le violet de la charte fait 4,47:1 sur blanc : juste sous le seuil AA de 4,5
+// pour du texte courant. On garde donc le violet exact en aplat (boutons, filets,
+// bordures) et on prend une nuance 10 % plus sombre (5,29:1) pour le texte :
+// liens et utilitaires .text-primary / .link-primary (cf. _overrides.scss).
+$elisa-violet-texte: shade-color($elisa-violet, 10%);
+$link-color:         $elisa-violet-texte;
+$link-hover-color:   shade-color($elisa-violet, 30%);
+
+// Texte blanc sur les boutons violets (4,47:1) plutôt que noir : Bootstrap
+// choisit la couleur du libellé selon ce ratio minimal.
+$min-contrast-ratio: 4.4;
+
+// ---------- Formes ----------
+$border-radius:    .5rem;
+$border-radius-lg: .75rem;
+$border-radius-sm: .375rem;
+
+// ---------- Bootstrap Icons (polices copiées par scripts/copy-vendor.mjs) ----------
+$bootstrap-icons-font-dir: "../fonts";

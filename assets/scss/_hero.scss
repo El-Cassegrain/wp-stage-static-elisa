@@ -1,0 +1,234 @@
+// _hero.scss — animation de l'illustration du hero (accueil, SVG en ligne .hero-art).
+//
+// Deux temps :
+//  1. Entrée (une fois, au chargement) : les briques et formes apparaissent,
+//     les fleurs de la fresque éclosent une à une, le personnage monte en place.
+//  2. Boucle (en continu, très discrète) : les fleurs et les feuilles se
+//     balancent, le personnage peint (bras + nuage de peinture), tourne
+//     légèrement la tête, les briques et pastilles flottent.
+//
+// Entrée et boucle animent des propriétés différentes (scale/opacity/translate
+// pour l'entrée, rotate/translate pour la boucle) : elles se cumulent sans se
+// contrarier. Pivots exprimés dans le repère du viewBox (0 0 500 500) grâce à
+// transform-box: view-box.
+// Respecte prefers-reduced-motion ; main.js met la boucle en pause hors écran.
+
+@use "sass:list";
+
+$hero-ease-out:   cubic-bezier(.22, 1, .36, 1);   // décélération douce
+$hero-ease-bloom: cubic-bezier(.34, 1.4, .64, 1); // léger rebond d'éclosion
+$hero-ease-sway:  cubic-bezier(.45, 0, .55, 1);   // va-et-vient symétrique
+
+// ---------- Keyframes ----------
+
+@keyframes hero-fade-up {
+  from { opacity: 0; translate: 0 14px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes hero-pop {
+  from { opacity: 0; scale: .4; }
+  to   { opacity: 1; scale: 1; }
+}
+
+@keyframes hero-bloom {
+  from { opacity: 0; scale: .2; }
+  60%  { opacity: 1; }
+  to   { opacity: 1; scale: 1; }
+}
+
+@keyframes hero-sway {
+  from { rotate: calc(var(--sway, 2deg) * -1); }
+  to   { rotate: var(--sway, 2deg); }
+}
+
+@keyframes hero-float {
+  from { translate: 0 0; }
+  to   { translate: var(--float-x, 0) var(--float-y, -4px); }
+}
+
+// Coup de bombe : le bras balaie vers le haut puis revient.
+@keyframes hero-paint {
+  0%, 100% { rotate: 0deg; }
+  45%      { rotate: -5deg; }
+  70%      { rotate: -2deg; }
+}
+
+// Bouffée de peinture : naît à la buse, gonfle, s'éloigne et se dissipe.
+@keyframes hero-mist {
+  0%   { opacity: 0; scale: .3; translate: -3px 3px; }
+  25%  { opacity: 1; }
+  100% { opacity: 0; scale: 1.35; translate: 6px -8px; }
+}
+
+// ---------- Illustration ----------
+
+.hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  // Tous les calques animés pivotent dans le repère du viewBox.
+  g {
+    transform-box: view-box;
+  }
+}
+
+// Briques décoratives du fond : apparition puis flottement décalé.
+.hero-brick {
+  animation:
+    hero-fade-up .8s $hero-ease-out both,
+    hero-float 4.5s $hero-ease-sway infinite alternate;
+
+  @for $i from 1 through 6 {
+    &:nth-child(#{$i}) {
+      --float-y: #{list.nth(4px -5px, $i % 2 + 1)};
+      animation-delay: #{.1s + $i * .07s}, #{-$i * .9s};
+      animation-duration: .8s, #{4s + $i * .35s};
+    }
+  }
+}
+
+// Petite plante au sol : se balance depuis sa base.
+#hero-plant {
+  --sway: 4deg;
+  transform-origin: 147px 483px;
+  animation:
+    hero-fade-up .8s $hero-ease-out .5s both,
+    hero-sway 3.8s $hero-ease-sway -1s infinite alternate;
+}
+
+// Formes violettes (vague, volute) et pastilles.
+#hero-shapes > g {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#hero-swirl {
+  --float-x: 5px;
+  --float-y: 3px;
+  animation:
+    hero-pop 1s $hero-ease-out .2s both,
+    hero-float 7s $hero-ease-sway infinite alternate;
+}
+
+#hero-wave {
+  --float-x: -3px;
+  --float-y: 6px;
+  animation:
+    hero-pop 1s $hero-ease-out .3s both,
+    hero-float 6s $hero-ease-sway -2s infinite alternate;
+}
+
+.hero-dot {
+  animation:
+    hero-pop .7s $hero-ease-bloom both,
+    hero-float 3.6s $hero-ease-sway infinite alternate;
+
+  @for $i from 2 through 6 {
+    &:nth-child(#{$i}) {
+      --float-y: #{list.nth(-6px 5px, $i % 2 + 1)};
+      animation-delay: #{.25s + $i * .08s}, #{-$i * .7s};
+    }
+  }
+}
+
+// Fresque : chaque fleur éclot puis se balance autour de son point d'attache.
+// [id, pivot x, pivot y, amplitude, durée du balancement, ordre d'éclosion]
+$hero-flowers: (
+  "hero-flower-bottom":   190px 268px 2deg   6.2s 3,
+  "hero-flower-top-back": 270px 160px 1.5deg 7s   1,
+  "hero-flower-top":      270px 160px 1.5deg 7s   1,
+  "hero-flower-left":     208px 148px 2deg   5.6s 2,
+  "hero-flower-bud":      126px 176px 3deg   4.8s 4,
+  "hero-flower-right":    342px 245px 2.5deg 5.2s 5,
+);
+
+@each $id, $f in $hero-flowers {
+  $x: list.nth($f, 1);
+  $y: list.nth($f, 2);
+  $order: list.nth($f, 5);
+
+  ##{$id} {
+    --sway: #{list.nth($f, 3)};
+    transform-origin: $x $y;
+    animation:
+      hero-bloom 1.1s $hero-ease-bloom #{.35s + $order * .15s} both,
+      hero-sway list.nth($f, 4) $hero-ease-sway #{-$order * 1.3s} infinite alternate;
+  }
+}
+
+// Feuilles : même principe, amplitude un peu plus forte.
+// [id, pivot x, pivot y, durée]
+$hero-leaves: (
+  "hero-leaf-1": 286px 224px 4.4s,
+  "hero-leaf-2": 350px 326px 5s,
+  "hero-leaf-3": 165px 215px 4.6s,
+  "hero-leaf-4": 216px 284px 5.4s,
+);
+
+$i: 0;
+@each $id, $l in $hero-leaves {
+  $i: $i + 1;
+
+  ##{$id} {
+    --sway: 3deg;
+    transform-origin: list.nth($l, 1) list.nth($l, 2);
+    animation:
+      hero-bloom .9s $hero-ease-bloom #{.6s + $i * .1s} both,
+      hero-sway list.nth($l, 3) $hero-ease-sway #{-$i * 1.1s} infinite alternate;
+  }
+}
+
+// Bombes au sol et briques de la fresque.
+#hero-cans,
+#hero-bricks {
+  animation: hero-fade-up .8s $hero-ease-out .45s both;
+}
+
+// Personnage (et son ombre) : montée en place.
+#hero-character,
+#hero-shadow {
+  animation: hero-fade-up 1s $hero-ease-out .15s both;
+}
+
+// Tête : penche légèrement en suivant le geste.
+#hero-head {
+  --sway: 2deg;
+  transform-origin: 268px 205px;
+  animation: hero-sway 4.4s $hero-ease-sway -1.5s infinite alternate;
+}
+
+// Bras droit : pivote à l'épaule pour peindre.
+#hero-arm {
+  transform-origin: 288px 230px;
+  animation: hero-paint 2.4s $hero-ease-sway 1.2s infinite;
+}
+
+// Nuage de peinture : trois bouffées décalées, deux cycles par coup de bras.
+.hero-art .hero-mist {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-mist 1.2s $hero-ease-out infinite both;
+
+  @for $i from 1 through 3 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{1.2s + ($i - 1) * .4s};
+    }
+  }
+}
+
+// Pause hors écran (classe posée par main.js).
+.hero-art.is-paused,
+.hero-art.is-paused * {
+  animation-play-state: paused !important;
+}
+
+// Mouvement réduit : illustration fixe, entièrement visible.
+@media (prefers-reduced-motion: reduce) {
+  .hero-art,
+  .hero-art * {
+    animation: none !important;
+  }
+}
