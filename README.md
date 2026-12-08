@@ -1,5 +1,7 @@
 # WP_Stage_2026 — Correction du thème statique
 
+![Page d’accueil du rapport de stage interactif](Screenshot.png)
+
 Ce dépôt contient **la correction du thème statique WP_Stage_2026** : le rapport de stage interactif
 d’Elisa Bouchouieff (BUT MMI, Université de Limoges), intégré en HTML avec Bootstrap 5.3 personnalisé en Sass.
 
